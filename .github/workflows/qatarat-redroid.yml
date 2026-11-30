@@ -1,0 +1,20 @@
+name: qatarat-redroid
+# Runtime smoke test for Qatarat Masr v3.1.2 (noads build) on Redroid arm64.
+# Runs ONLY on manual dispatch — no push triggers, so no surprise runs.
+on:
+  workflow_dispatch:
+jobs:
+  redroid:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Redroid smoke test — Qatarat Masr v3.1.2 noads (install, launch, navigate, ad scan)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/qatarat-redroid.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qatarat-redroid-artifacts
+          path: artifacts/
