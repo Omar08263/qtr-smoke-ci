@@ -214,7 +214,8 @@ if [ -s artifacts/ad-lines.txt ]; then
 else
   echo "no ad-related lines at all in logcat"
 fi
-AD_LOAD_COUNT=$(grep -ciE "doubleclick|googleads|googlesyndication|pagead2|onAdLoaded|onAdShowedFullScreenContent|onAdFailedToLoad|Ad failed to load|loadAd\(" artifacts/logcat.txt 2>/dev/null || echo 0)
+AD_LOAD_COUNT=$(grep -ciE "doubleclick|googleads|googlesyndication|pagead2|onAdLoaded|onAdShowedFullScreenContent|onAdFailedToLoad|Ad failed to load|loadAd\(" artifacts/logcat.txt 2>/dev/null || true)
+AD_LOAD_COUNT=${AD_LOAD_COUNT:-0}
 echo "AD_LOAD_TRAFFIC_LINES: $AD_LOAD_COUNT"
 
 FATAL_FOUND=no; [ -s artifacts/fatal.txt ] && FATAL_FOUND=yes
